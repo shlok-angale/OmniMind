@@ -1,0 +1,47 @@
+# Environment variables — never commit API keys
+.env
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Node modules
+node_modules/
+frontend/node_modules/
+
+# Build output
+dist/
+frontend/dist/
+build/
+
+# Runtime data — local only, not for version control
+data/omnimind.db
+data/chroma_db/
+data/uploads/
+
+# Chainlit runtime files
+.chainlit/
+.files/
+agent-transcripts/
+canvases/
+terminals/
+
+# IDE
+.vscode/
+.cursor/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-container-low": "#101c2c",
+                  "surface-container-lowest": "#030f1e",
+                  "surface-bright": "#2e3a4b",
+                  "on-primary-fixed-variant": "#004f54",
+                  "outline": "#849495",
+                  "surface-container": "#142031",
+                  "primary": "#e1fdff",
+                  "surface-tint": "#00dbe7",
+                  "on-error": "#690005",
+                  "surface-container-highest": "#2a3547",
+                  "surface": "#071424",
+                  "on-background": "#d7e3fa",
+                  "on-primary-fixed": "#002022",
+                  "inverse-primary": "#00696f",
+                  "on-secondary": "#00391b",
+                  "on-tertiary-fixed-variant": "#554500",
+                  "secondary-container": "#2dff93",
+                  "error": "#ffb4ab",
+                  "surface-container-high": "#1f2b3c",
+                  "primary-container": "#00f2ff",
+                  "tertiary-fixed-dim": "#e8c423",
+                  "primary-fixed": "#74f5ff",
+                  "on-secondary-fixed-variant": "#00522a",
+                  "inverse-surface": "#d7e3fa",
+                  "on-error-container": "#ffdad6",
+                  "on-primary": "#00363a",
+                  "secondary-fixed": "#5dff9e",
+                  "on-secondary-fixed": "#00210d",
+                  "secondary-fixed-dim": "#00e37f",
+                  "outline-variant": "#3a494b",
+                  "tertiary": "#fff6e4",
+                  "on-surface-variant": "#b9cacb",
+                  "on-surface": "#d7e3fa",
+                  "primary-fixed-dim": "#00dbe7",
+                  "on-secondary-container": "#00723d",
+                  "tertiary-container": "#fed83a",
+                  "error-container": "#93000a",
+                  "background": "#071424",
+                  "secondary": "#f5fff3",
+                  "on-primary-container": "#006a71",
+                  "surface-dim": "#071424",
+                  "surface-variant": "#2a3547",
+                  "on-tertiary": "#3b2f00",
+                  "tertiary-fixed": "#ffe173",
+                  "inverse-on-surface": "#253142",
+                  "on-tertiary-container": "#725e00",
+                  "on-tertiary-fixed": "#221b00"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "spacing": {
+                  "section-gap": "48px",
+                  "unit": "8px",
+                  "container-padding": "24px",
+                  "gutter": "16px"
+          },
+          "fontFamily": {
+                  "headline-md": ["Inter"],
+                  "code-sm": ["JetBrains Mono"],
+                  "display-lg": ["Inter"],
+                  "body-base": ["Inter"],
+                  "label-caps": ["JetBrains Mono"]
+          },
+          "fontSize": {
+                  "headline-md": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "code-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "body-base": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                  "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #050505;
+      background-image: linear-gradient(#0a0f1e 1px, transparent 1px), linear-gradient(90deg, #0a0f1e 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .glass-card {
+      background: rgba(10, 15, 30, 0.4);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(58, 73, 75, 0.3);
+      transition: all 0.3s ease-in-out;
+    }
+    .glass-card:hover {
+      border-color: #00dbe7;
+      box-shadow: 0 0 15px rgba(0, 219, 231, 0.1);
+    }
+    .glow-text {
+      text-shadow: 0 0 8px rgba(0, 219, 231, 0.4);
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #3a494b; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00dbe7; }
+  </style>
+</head>
+<body class="text-on-surface antialiased min-h-screen">
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-padding h-16 bg-surface/40 backdrop-blur-md border-b border-outline-variant/30 transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold tracking-tighter text-primary-fixed-dim">OmniMind</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-surface-container/60 border border-outline-variant/30 rounded px-3 py-1.5 w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">search</span>
+<input class="bg-transparent border-none text-code-sm font-code-sm focus:ring-0 p-0 text-on-surface w-full" placeholder="Search snippets..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary-fixed hover:bg-surface-bright/20 p-2 rounded transition-all"><span class="material-symbols-outlined">terminal</span></button>
+<button class="hover:text-primary-fixed hover:bg-surface-bright/20 p-2 rounded transition-all"><span class="material-symbols-outlined">settings</span></button>
+<button class="hover:text-primary-fixed hover:bg-surface-bright/20 p-2 rounded transition-all"><span class="material-symbols-outlined">account_circle</span></button>
+</div>
+</div>
+</header>
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col py-8 bg-surface-container/40 backdrop-blur-xl border-r border-outline-variant/30 w-64 pt-20">
+<nav class="flex-1 px-4 space-y-2">
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-bright/30 hover:text-primary-fixed transition-colors duration-200 cursor-pointer rounded">
+<span class="material-symbols-outlined">add_box</span>
+<span class="font-label-caps text-label-caps">New Chat</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-bright/30 hover:text-primary-fixed transition-colors duration-200 cursor-pointer rounded">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-caps text-label-caps">History</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-primary-fixed-dim border-l-2 border-primary-fixed-dim bg-primary-fixed-dim/10 transition-colors duration-200 cursor-pointer">
+<span class="material-symbols-outlined">code</span>
+<span class="font-label-caps text-label-caps">Snippets</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-bright/30 hover:text-primary-fixed transition-colors duration-200 cursor-pointer rounded">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-caps text-label-caps">Workspaces</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-bright/30 hover:text-primary-fixed transition-colors duration-200 cursor-pointer rounded">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-caps text-label-caps">Documentation</span>
+</div>
+</nav>
+<div class="px-4 pt-4 border-t border-outline-variant/20 space-y-2">
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-bright/30 hover:text-primary-fixed transition-colors duration-200 cursor-pointer rounded">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-bright/30 hover:text-primary-fixed transition-colors duration-200 cursor-pointer rounded">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</div>
+</div>
+</aside>
+<main class="ml-64 pt-24 px-container-padding pb-12">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
+<div>
+<h1 class="font-display-lg text-display-lg text-primary glow-text mb-2">Code Snippets</h1>
+<p class="text-on-surface-variant font-body-base">Access and deploy your intellectual assets across environments.</p>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2">
+<button class="px-4 py-2 bg-primary-container text-on-primary-container font-label-caps text-label-caps rounded-full hover:shadow-[0_0_10px_rgba(0,219,231,0.5)] transition-all">ALL</button>
+<button class="px-4 py-2 glass-card text-on-surface-variant font-label-caps text-label-caps rounded-full hover:text-primary">PYTHON</button>
+<button class="px-4 py-2 glass-card text-on-surface-variant font-label-caps text-label-caps rounded-full hover:text-primary">REACT</button>
+<button class="px-4 py-2 glass-card text-on-surface-variant font-label-caps text-label-caps rounded-full hover:text-primary">TYPESCRIPT</button>
+<button class="px-4 py-2 glass-card text-on-surface-variant font-label-caps text-label-caps rounded-full hover:text-primary">RUST</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<div class="glass-card rounded-lg overflow-hidden flex flex-col group h-[320px]">
+<div class="p-4 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-high/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-xl">javascript</span>
+<span class="font-label-caps text-label-caps text-on-surface">AUTH_PROVIDER.TSX</span>
+</div>
+<span class="text-[10px] font-code-sm text-on-surface-variant uppercase tracking-widest bg-surface-bright/40 px-2 py-0.5 rounded">React</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest p-4 overflow-hidden relative">
+<pre class="font-code-sm text-code-sm text-on-surface-variant"><span class="text-[#ff79c6]">import</span> { Auth } <span class="text-[#ff79c6]">from</span> <span class="text-[#f1fa8c]">"@core/auth"</span>;
+
+<span class="text-[#8be9fd]">export const</span> useAuth = () =&gt; {
+  <span class="text-[#ff79c6]">const</span> session = Auth.<span class="text-[#50fa7b]">getSession</span>();
+  <span class="text-[#ff79c6]">return</span> session;
+};</pre>
+<div class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+</div>
+<div class="p-4 flex justify-between items-center text-on-surface-variant font-code-sm text-[12px]">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Oct 12</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">folder</span> core-auth</span>
+</div>
+<button class="text-primary-fixed-dim group-hover:glow-text"><span class="material-symbols-outlined">launch</span></button>
+</div>
+</div>
+<div class="glass-card rounded-lg overflow-hidden flex flex-col group h-[320px]">
+<div class="p-4 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-high/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-xl">database</span>
+<span class="font-label-caps text-label-caps text-on-surface">SCHEMA_MIGRATION.PY</span>
+</div>
+<span class="text-[10px] font-code-sm text-on-surface-variant uppercase tracking-widest bg-surface-bright/40 px-2 py-0.5 rounded">Python</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest p-4 overflow-hidden relative">
+<pre class="font-code-sm text-code-sm text-on-surface-variant"><span class="text-[#ff79c6]">def</span> <span class="text-[#50fa7b]">apply_migration</span>(conn):
+    <span class="text-[#ff79c6]">with</span> conn.cursor() <span class="text-[#ff79c6]">as</span> cur:
+        cur.execute(<span class="text-[#f1fa8c]">"ALTER TABLE users ADD..."</span>)
+        conn.commit()</pre>
+<div class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+</div>
+<div class="p-4 flex justify-between items-center text-on-surface-variant font-code-sm text-[12px]">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Oct 09</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">folder</span> backend-v2</span>
+</div>
+<button class="text-primary-fixed-dim group-hover:glow-text"><span class="material-symbols-outlined">launch</span></button>
+</div>
+</div>
+<div class="glass-card rounded-lg overflow-hidden flex flex-col group h-[320px]">
+<div class="p-4 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-high/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-xl">settings_ethernet</span>
+<span class="font-label-caps text-label-caps text-on-surface">WEBSOCKET_CLIENT.JS</span>
+</div>
+<span class="text-[10px] font-code-sm text-on-surface-variant uppercase tracking-widest bg-surface-bright/40 px-2 py-0.5 rounded">JS</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest p-4 overflow-hidden relative">
+<pre class="font-code-sm text-code-sm text-on-surface-variant"><span class="text-[#ff79c6]">const</span> socket = <span class="text-[#ff79c6]">new</span> WebSocket(URL);
+
+socket.onmessage = (event) =&gt; {
+  <span class="text-[#ff79c6]">const</span> data = <span class="text-[#bd93f9]">JSON</span>.<span class="text-[#50fa7b]">parse</span>(event.data);
+  <span class="text-[#6272a4]">/* sync state */</span>
+};</pre>
+<div class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+</div>
+<div class="p-4 flex justify-between items-center text-on-surface-variant font-code-sm text-[12px]">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Sep 28</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">folder</span> real-time</span>
+</div>
+<button class="text-primary-fixed-dim group-hover:glow-text"><span class="material-symbols-outlined">launch</span></button>
+</div>
+</div>
+<div class="glass-card rounded-lg overflow-hidden flex flex-col group h-[320px]">
+<div class="p-4 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-high/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-xl">architecture</span>
+<span class="font-label-caps text-label-caps text-on-surface">MAIN_ENGINE.RS</span>
+</div>
+<span class="text-[10px] font-code-sm text-on-surface-variant uppercase tracking-widest bg-surface-bright/40 px-2 py-0.5 rounded">Rust</span>
+</div>
+<div class="flex-1 bg-surface-container-lowest p-4 overflow-hidden relative">
+<pre class="font-code-sm text-code-sm text-on-surface-variant"><span class="text-[#ff79c6]">fn</span> <span class="text-[#50fa7b]">process_stream</span><span class="text-[#ff79c6]">&lt;</span>T<span class="text-[#ff79c6]">&gt;</span>(stream: T) {
+    <span class="text-[#ff79c6]">let</span> <span class="text-[#ff79c6]">mut</span> buffer = Vec::new();
+    <span class="text-[#6272a4]">// High performance logic</span>
+    stream.read(<span class="text-[#ff79c6]">amp;</span><span class="text-[#ff79c6]">mut</span> buffer)?;
+}</pre>
+<div class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+</div>
+<div class="p-4 flex justify-between items-center text-on-surface-variant font-code-sm text-[12px]">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Sep 15</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">folder</span> low-level</span>
+</div>
+<button class="text-primary-fixed-dim group-hover:glow-text"><span class="material-symbols-outlined">launch</span></button>
+</div>
+</div>
+<div class="glass-card rounded-lg border-dashed border-2 flex flex-col items-center justify-center group h-[320px] cursor-pointer hover:bg-primary-fixed-dim/5">
+<span class="material-symbols-outlined text-4xl text-outline-variant group-hover:text-primary-fixed-dim group-hover:scale-110 transition-all duration-300">add_circle</span>
+<span class="font-label-caps text-label-caps text-outline-variant mt-4 group-hover:text-primary-fixed-dim transition-colors">Capture New Snippet</span>
+</div>
+<div class="glass-card rounded-lg overflow-hidden flex flex-col h-[320px] relative">
+<img class="absolute inset-0 w-full h-full object-cover opacity-20" data-alt="A high-tech digital server room filled with glowing teal and deep navy blue lights, reflecting on metallic surfaces. The atmosphere is tech-noir with clinical precision, featuring a futuristic data core hub. Volumetric light rays pierce through a dark, structured environment, suggesting a powerful AI engine core within a minimalist, high-performance architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAOJyZ4RKVqYSlPzs_ufQshIzidgevmeDmumk8L3fCqayLcPz7B3_G6AmBgGI4wPUlP10UVKYExzkbB66ZCWb24t9NsX5Es4PtFyQAguAGmPE2lXQG89-gUoxQl7QbkgC4lnre8WrOQFVQ1rg8iUULPL4IKe8YrRkKcZrtdtNh1qEetO0owuQ2VroMLkpSAkRtrvtqyZKFsMqpqMZYjIlbaY6LskRWuybp2GXSKsemzksvhHxMo3XE8vI7eTukzKLZk__iZTmhZg"/>
+<div class="relative z-10 p-6 h-full flex flex-col justify-end">
+<span class="font-label-caps text-label-caps text-primary-fixed-dim mb-2">OmniMind Pro</span>
+<h3 class="font-headline-md text-headline-md text-white mb-4">Unlimited Cloud Snippet Sync</h3>
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container font-label-caps text-label-caps rounded font-bold hover:shadow-[0_0_20px_rgba(45,255,147,0.4)] transition-all">UPGRADE NOW</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="fixed bottom-0 w-full z-50 md:hidden flex justify-around items-center h-16 bg-surface/40 backdrop-blur-md border-t border-outline-variant/30">
+<button class="text-primary-fixed-dim flex flex-col items-center"><span class="material-symbols-outlined">code</span></button>
+<button class="text-on-surface-variant flex flex-col items-center"><span class="material-symbols-outlined">search</span></button>
+<button class="text-on-surface-variant flex flex-col items-center"><span class="material-symbols-outlined">add_box</span></button>
+<button class="text-on-surface-variant flex flex-col items-center"><span class="material-symbols-outlined">account_circle</span></button>
+</footer>
+</body></html>

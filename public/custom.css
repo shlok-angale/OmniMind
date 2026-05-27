@@ -1,0 +1,51 @@
+:root {
+  --omni-bg: radial-gradient(1200px 700px at 5% -10%, rgba(94, 106, 255, 0.18), transparent 55%),
+             radial-gradient(1000px 600px at 95% 0%, rgba(95, 215, 255, 0.12), transparent 55%),
+             #0b1020;
+  --omni-panel: rgba(16, 22, 40, 0.68);
+  --omni-panel-border: rgba(170, 190, 255, 0.18);
+  --omni-glow: 0 0 0 1px rgba(177, 197, 255, 0.08), 0 24px 60px rgba(7, 10, 20, 0.55);
+}
+
+body {
+  background: var(--omni-bg) !important;
+}
+
+#root,
+[data-testid="chat-view"] {
+  background: transparent !important;
+}
+
+[data-testid="chat-settings"],
+[data-testid="chat-input"],
+[data-testid="chat-message-container"],
+[data-testid="sidebar"] {
+  background: var(--omni-panel) !important;
+  border: 1px solid var(--omni-panel-border) !important;
+  box-shadow: var(--omni-glow) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 14px !important;
+}
+
+[data-testid="chat-input"] textarea {
+  font-size: 0.97rem !important;
+  line-height: 1.45 !important;
+}
+
+button {
+  border-radius: 10px !important;
+  border: 1px solid rgba(173, 193, 255, 0.28) !important;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  transition: all 160ms ease;
+}
+
+[data-testid="chat-message-user"] {
+  border-left: 2px solid rgba(96, 223, 255, 0.65);
+}
+
+[data-testid="chat-message-assistant"] {
+  border-left: 2px solid rgba(143, 158, 255, 0.65);
+}
